@@ -1,6 +1,68 @@
 # NC-26
 
-- dodaj modele - dodaj nowy element - klasa
-- polecenia w konsoli mened縠ra pakiet體:
-	- Add-Migration "Nazwa migracji"
-	- Update-Database
+Aplikacja webowa ASP.NET Core MVC do zarz膮dzania studentami, grupami i kierunkami studi贸w.
+
+## Technologie
+
+- ASP.NET Core 8.0 MVC
+- Entity Framework Core 8.0
+- SQL Server (LocalDB)
+
+## Modele danych
+
+### Kierunek (`Field`)
+| Pole | Typ | Opis |
+|------|-----|------|
+| Id | int | Klucz g艂贸wny |
+| Name | string (50) | Nazwa kierunku |
+| Description | string | Opis kierunku |
+| Groups | ICollection\<Group\> | Powi膮zane grupy |
+
+### Grupa (`Group`)
+| Pole | Typ | Opis |
+|------|-----|------|
+| Id | int | Klucz g艂贸wny |
+| Name | string (50) | Nazwa grupy |
+| FieldId | int? | Klucz obcy do kierunku |
+| Field | Field | Kierunek |
+| Students | ICollection\<Student\> | Powi膮zani studenci |
+
+### Student (`Student`)
+| Pole | Typ | Opis |
+|------|-----|------|
+| Id | int | Klucz g艂贸wny |
+| Surname | string (50) | Nazwisko |
+| Name | string (30) | Imi臋 |
+| Index | string (5) | Nr albumu |
+| DataS | DateTime? | Data rozpocz臋cia studi贸w |
+| GroupId | int? | Klucz obcy do grupy |
+| Group | Group | Grupa |
+
+## Konfiguracja bazy danych
+
+Parametry po艂膮czenia s膮 definiowane w pliku `appsettings.json`:
+
+```json
+"ConnectionStrings": {
+  "NC_26Context": "Server=(localdb)\\mssqllocaldb;Database=NC_26Context;Trusted_Connection=True;MultipleActiveResultSets=true"
+}
+```
+
+### Migracje (Package Manager Console)
+
+Tworzenie nowej migracji:
+```
+Add-Migration "Nazwa migracji"
+```
+
+Zastosowanie migracji do bazy danych:
+```
+Update-Database
+```
+
+## Uruchomienie aplikacji
+
+1. Sklonuj repozytorium.
+2. Otw贸rz projekt w Visual Studio.
+3. Zastosuj migracje do bazy danych (`Update-Database`).
+4. Uruchom aplikacj臋 (`F5` lub `dotnet run`).
